@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "otel-playground",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2025-10-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "CONFIGS",
+      "id": "f0253d4e66c24ab4a6e43836ee914d1e"
+    }
+  ],
+  "containers": [
+    {
+      "class_name": "OtelRunner",
+      // "image": "registry.cloudflare.com/58e8b598845c16fe7c4a8b43f619a38a/otel-runner:latest",
+      "image": "../container/Dockerfile",
+      "max_instances": 10,
+      "image_build_context": "../"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "OtelRunner",
+        "name": "OTEL_RUNNER"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": ["OtelRunner"],
+      "tag": "v1"
+    }
+  ]
+}
